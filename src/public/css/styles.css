@@ -1,0 +1,131 @@
+:root {
+    --tamano-cubo: 150px;
+    --mitad: 75px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #1e2a44, #0b0f1a);
+    color: #fff;
+    overflow: hidden;
+}
+
+.contenedor {
+    text-align: center;
+}
+
+.titulo {
+    font-size: 3rem;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: #9fb3d1;
+    margin-bottom: 3rem;
+}
+
+/* Escena 3D */
+.escena {
+    width: var(--tamano-cubo);
+    height: var(--tamano-cubo);
+    margin: 0 auto 3rem;
+    perspective: 800px;
+}
+
+.cubo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: girar 8s infinite linear;
+}
+
+@keyframes girar {
+    from {
+        transform: rotateX(-25deg) rotateY(0deg);
+    }
+
+    to {
+        transform: rotateX(-25deg) rotateY(360deg);
+    }
+}
+
+.cara {
+    position: absolute;
+    width: var(--tamano-cubo);
+    height: var(--tamano-cubo);
+    border: 4px solid #111;
+    /* rejilla 3x3 estilo cubo de Rubik */
+    background-image:
+        linear-gradient(to right, #111 4px, transparent 4px),
+        linear-gradient(to bottom, #111 4px, transparent 4px);
+    background-size: 50px 50px;
+}
+
+.cara--frontal {
+    background-color: #e02020;
+    transform: rotateY(0deg) translateZ(var(--mitad));
+}
+
+.cara--trasera {
+    background-color: #ff8c00;
+    transform: rotateY(180deg) translateZ(var(--mitad));
+}
+
+.cara--derecha {
+    background-color: #00a651;
+    transform: rotateY(90deg) translateZ(var(--mitad));
+}
+
+.cara--izquierda {
+    background-color: #0051ba;
+    transform: rotateY(-90deg) translateZ(var(--mitad));
+}
+
+.cara--superior {
+    background-color: #f5f5f5;
+    transform: rotateX(90deg) translateZ(var(--mitad));
+}
+
+.cara--inferior {
+    background-color: #ffd500;
+    transform: rotateX(-90deg) translateZ(var(--mitad));
+}
+
+/* Estado de conexion a la BD */
+.estado {
+    display: inline-block;
+    padding: 0.9rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.estado--cargando {
+    background: #2d3a55;
+    color: #cdd9ee;
+}
+
+.estado--ok {
+    background: #123d23;
+    color: #6ee7a0;
+    border: 1px solid #2f9e5e;
+}
+
+.estado--error {
+    background: #451717;
+    color: #ff8a8a;
+    border: 1px solid #a13a3a;
+}

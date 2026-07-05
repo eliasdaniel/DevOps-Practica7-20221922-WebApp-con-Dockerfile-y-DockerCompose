@@ -1,0 +1,36 @@
+services:
+  # c) Servicio de servidor de aplicacion (Node.js + Express)
+  app:
+    image: node:20
+    container_name: app-hola-mundo
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: usuario
+      DB_PASSWORD: usuario123
+      DB_NAME: hola_db
+    command: bash -c "npm install && npm start"
+
+  # d) Servicio de base de datos MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql-hola-mundo
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: hola_db
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: usuario123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d 
+
+volumes:
+  mysql_data:

@@ -1,0 +1,13 @@
+{
+    "name": "hola-mundo-rubik-mysql",
+    "version": "1.0.0",
+    "description": "App Hola Mundo con tematica de cubos de Rubik que se conecta a MySQL",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.19.2",
+        "mysql2": "^3.11.0"
+    }
+}
